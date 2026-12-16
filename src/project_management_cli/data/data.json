@@ -1,0 +1,19 @@
+{
+  "users": [
+    {"id": 1, "name": "Alex", "email": "alex@example.com", "projects": ["CLI Tool"]}
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "CLI Tool",
+      "description": "A project management CLI",
+      "due_date": "2025-12-31",
+      "owner": "Alex",
+      "tasks": ["Implement add-task", "Write README"]
+    }
+  ],
+  "tasks": [
+    {"id": 1, "title": "Implement add-task", "status": "done", "assigned_to": "Alex", "project": "CLI Tool"},
+    {"id": 2, "title": "Write README", "status": "pending", "assigned_to": "Alex", "project": "CLI Tool"}
+  ]
+}

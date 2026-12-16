@@ -1,0 +1,22 @@
+---
+## ✅ Deliverables Checklist
+| Item | Status |
+|------|--------|
+| Modular source (`main.py`, `models/`, `utils/`) | ✅ |
+| `data/data.json` seed | ✅ |
+| `README.md` with setup + usage | ✅ |
+| `requirements.txt` | ✅ |
+| `tests/` with pytest suites | ✅ |
+| OOP: inheritance, `@property`, class attrs, dunders | ✅ |
+| CLI: argparse subcommands, error handling | ✅ |
+| Persistence: JSON load/save + corrupt-file recovery | ✅ |
+| External packages: `rich`, `tabulate`, `python-dateutil` | ✅ |
+| `if __name__ == "__main__":` guard | ✅ |
+## 🧪 Quick Smoke Test
+```bash
+python main.py add-user --name "Alex" --email alex@example.com
+python main.py add-project --user Alex --title "CLI Tool"
+python main.py add-task --project "CLI Tool" --title "Write tests" --assigned-to Alex
+python main.py list-users
+python main.py list-tasks
+pytest -v

@@ -12,12 +12,13 @@ class Person:
         Person._id_counter += 1
         self._id = Person._id_counter
         self._name = name.strip()
-        self._email = email.strip() if email else ""
+        self._email = ""
+        self.email = email or ""
 
     # Properties (encapsulation)
     @property
     def id(self) -> int:
-        return self._i
+        return self._id
 
     @property
     def name(self) -> str:
@@ -41,6 +42,7 @@ class Person:
             r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+"
             r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$",
             value,
+            re.IGNORECASE,
         ):
             raise ValueError("Invalid email address")
         self._email = value
@@ -60,6 +62,6 @@ class Person:
         }
     @classmethod
     def from_dict(cls, data: dict) -> "Person":
-        object = cls(data.get("name", ""), data.get("email", ""))
-        object._id = data.get("id", object.__id)
-        return object
+        obj = cls(data.get("name", ""), data.get("email", ""))
+        obj._id = data.get("id", obj._id)
+        return obj
